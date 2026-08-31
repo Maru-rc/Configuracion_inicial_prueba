@@ -8,9 +8,15 @@ export interface UserAttributes {
     email: string;
     password: string;
     rol?: string;
+    // Refresh token hashed (no guardar token en claro)
+    refreshTokenHash?: string;
+    // Marca de último logout para invalidar tokens si procede
+    lastLogoutAt?: Date;
 }
 
-type UserModel = Model<UserAttributes>;
+export type UserModel = Model<UserAttributes>;
+
+export type UserCreationAttributes = Omit<UserAttributes, 'id'>;
 
 const User = sequelize.define<UserModel>('User',
     {
@@ -34,6 +40,14 @@ const User = sequelize.define<UserModel>('User',
             type: DataTypes.STRING(255),
             allowNull: false,
         },
+        refreshTokenHash: {
+            type: DataTypes.STRING(255),
+            allowNull: true,
+        },
+        lastLogoutAt: {
+            type: DataTypes.DATE,
+            allowNull: true,
+        },
         rol: {
             type: DataTypes.STRING(50),
             allowNull: true,
@@ -43,7 +57,6 @@ const User = sequelize.define<UserModel>('User',
     {
         tableName: 'users',
         timestamps: true,
-        defaultScope: { attributes: { exclude: ['password'] } },
     }
 );
 
