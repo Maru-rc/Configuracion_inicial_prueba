@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import cors from 'cors';
 import { setupSwagger } from './config/swagger';
 import userRoutes from './routes/user.routes';
+import clinicRoutes from './routes/clinic.routes';
 import sequelize from './config/database';
 
 dotenv.config();
@@ -19,6 +20,7 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/users', userRoutes);
+app.use('/api/clinicas', clinicRoutes);
 
 setupSwagger(app);
 

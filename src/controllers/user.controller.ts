@@ -6,6 +6,7 @@ import { tokenGenerator } from "../auth/jwt.auth";
 export const createUser = async (req: Request, res: Response): Promise<Response> => {
     try {
         const dto: CreateUserDto = req.body;
+        const normalizedRole = String(dto.rol || '').trim().toLowerCase();
 
         if (!dto.name || !dto.name.trim()) {
             return res.status(400).json({ error: 'El nombre es obligatorio' });
@@ -19,9 +20,11 @@ export const createUser = async (req: Request, res: Response): Promise<Response>
             return res.status(400).json({ error: 'La contraseña es obligatoria' });
         }
 
-        if (!dto.rol || (dto.rol !== 'admin' && dto.rol !== 'gestor')) {
+        if (!normalizedRole || (normalizedRole !== 'admin' && normalizedRole !== 'gestor')) {
             return res.status(400).json({ error: 'El rol debe ser admin o gestor' });
         }
+
+        dto.rol = normalizedRole as any;
 
         const users = await UserService.findAll();
 
@@ -59,10 +62,12 @@ export const loginUser = async (req: Request, res: Response): Promise<Response> 
             return res.status(401).json({ error: 'Credenciales inválidas' });
         }
 
+        const userRole = String(user.getDataValue('rol') || 'gestor').toLowerCase();
+
         const token = tokenGenerator({
             sub: String(user.getDataValue('id')),
             email: user.getDataValue('email'),
-            role: user.getDataValue('rol') || 'gestor'
+            role: userRole
         });
 
         return res.status(200).json({
@@ -72,7 +77,7 @@ export const loginUser = async (req: Request, res: Response): Promise<Response> 
                 id: user.getDataValue('id'),
                 name: user.getDataValue('name'),
                 email: user.getDataValue('email'),
-                rol: user.getDataValue('rol'),
+                rol: userRole,
             }
         });
     } catch (error: any) {

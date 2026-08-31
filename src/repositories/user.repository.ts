@@ -26,6 +26,7 @@ class UserRepository {
     async findAll(): Promise<UserModel[]> {
         return await User.findAll();
     }
+
     /**
      * Obtiene un usuario por su ID.
      */
@@ -41,33 +42,18 @@ class UserRepository {
     }
 
     /**
-     * Obtiene un usuario por email incluyendo campos ocultos (password, refreshTokenHash, tokenVersion)
+     * Obtiene un usuario por email incluyendo campos ocultos (password, rol)
      */
     async findByEmailWithSecrets(email: string): Promise<UserModel | null> {
         return await User.unscoped().findOne({
             where: { email },
-            attributes: ['id', 'name', 'email', 'password', 'refreshTokenHash', 'lastLogoutAt'] as any
+            attributes: ['id', 'name', 'email', 'password', 'rol'] as any
         });
     }
 
-    /** Guarda el hash del refresh token para un usuario */
-    async setRefreshTokenHash(userId: number, hash: string): Promise<void> {
-        await User.update({ refreshTokenHash: hash }, { where: { id: userId } });
-    }
-
-    /** Elimina el hash de refresh token (logout) */
-    async clearRefreshTokenHash(userId: number): Promise<void> {
-        await User.update({ refreshTokenHash: null as any }, { where: { id: userId } });
-    }
-
-    /** (tokenVersion removed) */
-
-    /** Actualiza la marca de último logout */
-    async updateLastLogoutAt(userId: number, date = new Date()): Promise<void> {
-        await User.update({ lastLogoutAt: date }, { where: { id: userId } });
-    }
-
-    /** Actualiza campos del usuario (seguro) */
+    /**
+     * Actualiza campos del usuario (seguro)
+     */
     async update(userId: number, data: Partial<UserAttributes>): Promise<void> {
         await User.update(data as any, { where: { id: userId } });
     }

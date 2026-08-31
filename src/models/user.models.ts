@@ -8,10 +8,6 @@ export interface UserAttributes {
     email: string;
     password: string;
     rol?: string;
-    // Refresh token hashed (no guardar token en claro)
-    refreshTokenHash?: string;
-    // Marca de último logout para invalidar tokens si procede
-    lastLogoutAt?: Date;
 }
 
 export type UserModel = Model<UserAttributes>;
@@ -35,23 +31,13 @@ const User = sequelize.define<UserModel>('User',
             unique: true,
             validate: { isEmail: true },
         },
-
         password: {
             type: DataTypes.STRING(255),
             allowNull: false,
         },
-        refreshTokenHash: {
-            type: DataTypes.STRING(255),
-            allowNull: true,
-        },
-        lastLogoutAt: {
-            type: DataTypes.DATE,
-            allowNull: true,
-        },
         rol: {
             type: DataTypes.STRING(20),
             allowNull: false,
-            defaultValue: 'gestor',
             validate: {
                 isIn: {
                     args: [['admin', 'gestor']],
