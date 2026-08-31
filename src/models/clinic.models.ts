@@ -8,6 +8,7 @@ export interface ClinicAttributes {
     responsiblePerson: string;
     city: string;
     address: string;
+    estaUsando?: boolean;
 }
 
 export type ClinicModel = Model<ClinicAttributes>;
@@ -41,6 +42,11 @@ const Clinic = sequelize.define<ClinicModel>('Clinic',
         address: {
             type: DataTypes.STRING(255),
             allowNull: false,
+        },
+        estaUsando: {
+            type: DataTypes.BOOLEAN,
+            allowNull: false,
+            defaultValue: true,
         },
     },
     {
