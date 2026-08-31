@@ -64,6 +64,12 @@ const InventarioMedicamento = sequelize.define<InventarioMedicamentoModel>('Inve
     {
         tableName: 'inventario_medicamentos',
         timestamps: true,
+        indexes: [
+            {
+                unique: true,
+                fields: ['medicamentoId', 'almacenId'],
+            },
+        ],
     }
 );
 
