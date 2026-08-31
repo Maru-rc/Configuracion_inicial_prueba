@@ -1,5 +1,12 @@
+/**
+ * Repository for medication persistence operations.
+ */
+
 import Medicamento, { MedicamentoModel, MedicamentoCreationAttributes, MedicamentoAttributes } from '../models/medicamento.models';
 
+/**
+ * Encapsulates database access for medication records.
+ */
 class MedicamentoRepository {
     async create(data: MedicamentoCreationAttributes): Promise<MedicamentoModel> {
         return await Medicamento.create(data as MedicamentoAttributes);

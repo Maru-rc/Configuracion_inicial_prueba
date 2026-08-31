@@ -50,7 +50,7 @@ const router = Router();
  *
  * /api/users:
  *   post:
- *     summary: Crea un nuevo usuario
+ *     summary: Create a new user
  *     tags: [Users]
  *     requestBody:
  *       required: true
@@ -60,17 +60,17 @@ const router = Router();
  *             $ref: '#/components/schemas/UserInput'
  *     responses:
  *       201:
- *         description: Usuario creado exitosamente
+ *         description: User created successfully
  *       400:
- *         description: Faltan campos requeridos
+ *         description: Missing required fields
  *       409:
- *         description: El email ya está registrado
+ *         description: Email already registered
  *       500:
- *         description: Error interno del servidor
+ *         description: Internal server error
  *
  * /api/users/login:
  *   post:
- *     summary: Inicia sesión y devuelve un JWT
+ *     summary: Authenticate a user and return a JWT
  *     tags: [Users]
  *     requestBody:
  *       required: true
@@ -80,21 +80,21 @@ const router = Router();
  *             $ref: '#/components/schemas/LoginInput'
  *     responses:
  *       200:
- *         description: Login exitoso
+ *         description: Login successful
  *       401:
- *         description: Credenciales inválidas
+ *         description: Invalid credentials
  *
  * /api/users/me:
  *   get:
- *     summary: Verifica el JWT del usuario autenticado
+ *     summary: Validate the authenticated user's JWT
  *     tags: [Users]
  *     security:
  *       - bearerAuth: []
  *     responses:
  *       200:
- *         description: JWT válido y usuario autenticado
+ *         description: JWT valid and user authenticated
  *       401:
- *         description: Token faltante o inválido
+ *         description: Missing or invalid token
  */
 router.post('/', createUser);
 router.post('/login', loginUser);

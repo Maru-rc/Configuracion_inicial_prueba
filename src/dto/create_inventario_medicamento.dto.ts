@@ -1,3 +1,7 @@
+/**
+ * Data contract used to create or update medication inventory records.
+ */
+
 export interface CreateInventarioMedicamentoDto {
     medicamentoId: number;
     almacenId: number;

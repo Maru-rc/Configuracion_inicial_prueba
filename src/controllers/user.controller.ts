@@ -1,3 +1,7 @@
+/**
+ * HTTP handlers for user registration, authentication, and profile retrieval.
+ */
+
 import { Request, Response } from "express";
 import { CreateUserDto } from "../dto/create_user.dto";
 import UserService from "../services/user.service";

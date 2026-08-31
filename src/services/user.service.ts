@@ -1,3 +1,7 @@
+/**
+ * Business logic for user management operations.
+ */
+
 import { CreateUserDto } from "../dto/create_user.dto";
 import userRepository from "../repositories/user.repository";
 import { UserModel, UserCreationAttributes } from "../models/user.models";

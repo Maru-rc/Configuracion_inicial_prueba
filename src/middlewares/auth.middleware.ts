@@ -1,3 +1,11 @@
+/**
+ * Authentication and authorization middleware for protected endpoints.
+ *
+ * `authMiddleware` validates bearer tokens and binds the decoded payload to the
+ * request object. `adminMiddleware` restricts access to administrator-only
+ * operations.
+ */
+
 import { NextFunction, Request, Response } from 'express';
 import { verifyToken } from '../auth/jwt.auth';
 
@@ -24,6 +32,13 @@ export const authMiddleware = (req: Request, res: Response, next: NextFunction) 
     next();
 };
 
+/**
+ * Ensures that only administrator users can access sensitive management routes.
+ *
+ * @param req - The Express request carrying the decoded JWT payload.
+ * @param res - The HTTP response object.
+ * @param next - Express next handler.
+ */
 export const adminMiddleware = (req: Request, res: Response, next: NextFunction) => {
     const user = (req as any).user;
 

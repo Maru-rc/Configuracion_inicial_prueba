@@ -1,3 +1,10 @@
+/**
+ * PostgreSQL connection configuration for the application.
+ *
+ * The connection is created through Sequelize and is reused across all model
+ * definitions and repository operations.
+ */
+
 import { Sequelize } from "sequelize";
 import dotenv from 'dotenv';
 

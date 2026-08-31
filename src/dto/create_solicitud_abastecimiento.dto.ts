@@ -1,3 +1,7 @@
+/**
+ * Data contract used to create or update a supply request.
+ */
+
 export interface CreateSolicitudAbastecimientoDto {
     clinicaId: number;
     medicamentoId: number;

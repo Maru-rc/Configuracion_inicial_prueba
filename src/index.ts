@@ -1,4 +1,11 @@
-// src/index.ts
+/**
+ * Application bootstrap for the medical supply management API.
+ *
+ * This file initializes the Express instance, loads environment variables,
+ * configures middleware, registers all route modules, and connects to PostgreSQL
+ * using Sequelize before starting the HTTP server.
+ */
+
 import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';

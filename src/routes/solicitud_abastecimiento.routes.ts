@@ -41,7 +41,7 @@ const router = Router();
  *           example: 50
  *         observacion:
  *           type: string
- *           example: "Pedido urgente"
+ *           example: "Urgent supply request"
  *         estado:
  *           type: string
  *           enum:
@@ -56,7 +56,7 @@ const router = Router();
  *
  * /api/solicitudes-abastecimiento:
  *   post:
- *     summary: Crea una solicitud de abastecimiento asignada a una clínica y almacén
+ *     summary: Create a supply request assigned to a clinic and warehouse
  *     tags: [SolicitudesAbastecimiento]
  *     security:
  *       - bearerAuth: []
@@ -67,52 +67,52 @@ const router = Router();
  *           schema:
  *             $ref: '#/components/schemas/SolicitudAbastecimientoInput'
  *   get:
- *     summary: Lista solicitudes activas
+ *     summary: List active supply requests
  *     tags: [SolicitudesAbastecimiento]
  *     security:
  *       - bearerAuth: []
  *
  * /api/solicitudes-abastecimiento/{id}:
  *   get:
- *     summary: Obtiene una solicitud por ID
+ *     summary: Get a supply request by ID
  *     tags: [SolicitudesAbastecimiento]
  *     security:
  *       - bearerAuth: []
  *   put:
- *     summary: Actualiza una solicitud de abastecimiento
+ *     summary: Update a supply request
  *     tags: [SolicitudesAbastecimiento]
  *     security:
  *       - bearerAuth: []
  *   delete:
- *     summary: Desactiva una solicitud
+ *     summary: Deactivate a supply request
  *     tags: [SolicitudesAbastecimiento]
  *     security:
  *       - bearerAuth: []
  *
  * /api/solicitudes-abastecimiento/{id}/aprobar:
  *   put:
- *     summary: Aprueba una solicitud de abastecimiento y actualiza el inventario
+ *     summary: Approve a supply request and update inventory
  *     tags: [SolicitudesAbastecimiento]
  *     security:
  *       - bearerAuth: []
  *
  * /api/solicitudes-abastecimiento/{id}/rechazar:
  *   put:
- *     summary: Rechaza una solicitud de abastecimiento
+ *     summary: Reject a supply request
  *     tags: [SolicitudesAbastecimiento]
  *     security:
  *       - bearerAuth: []
  *
  * /api/solicitudes-abastecimiento/{id}/entregar:
  *   put:
- *     summary: Marca una solicitud como entregada
+ *     summary: Mark a supply request as delivered
  *     tags: [SolicitudesAbastecimiento]
  *     security:
  *       - bearerAuth: []
  *
  * /api/clinicas/{clinicaId}/solicitudes-abastecimiento:
  *   get:
- *     summary: Lista historial de solicitudes de abastecimiento para una clínica
+ *     summary: List the supply request history for a clinic
  *     tags: [SolicitudesAbastecimiento]
  *     security:
  *       - bearerAuth: []
@@ -125,7 +125,7 @@ const router = Router();
  *
  * /api/clinicas/{clinicaId}/solicitudes-abastecimiento/estado/{estado}:
  *   get:
- *     summary: Filtra solicitudes de una clínica por estado
+ *     summary: Filter a clinic supply requests by state
  *     tags: [SolicitudesAbastecimiento]
  *     security:
  *       - bearerAuth: []
@@ -150,16 +150,16 @@ const router = Router();
 router.get('/', authMiddleware, adminMiddleware, getAllSolicitudesAbastecimiento);
 router.post('/', authMiddleware, adminMiddleware, createSolicitudAbastecimiento);
 
-// Rutas para historial de solicitudes por clínica (deben ir ANTES de las rutas con :id)
+// Routes for clinic request history (must be placed before routes using :id)
 router.get('/clinica/:clinicaId/estado', authMiddleware, adminMiddleware, getSolicitudesByClinicaAndEstado);
 router.get('/clinica/:clinicaId', authMiddleware, adminMiddleware, getSolicitudesByClinica);
 
-// Rutas específicas para cambiar estado (deben ir ANTES de las rutas genéricas con :id)
+// Specific status-change routes (must be placed before generic :id routes)
 router.put('/:id/aprobar', authMiddleware, adminMiddleware, aprobarSolicitud);
 router.put('/:id/rechazar', authMiddleware, adminMiddleware, rechazarSolicitud);
 router.put('/:id/entregar', authMiddleware, adminMiddleware, entregarSolicitud);
 
-// Rutas genéricas con :id (van últimas)
+// Generic :id routes (must stay last)
 router.get('/:id', authMiddleware, adminMiddleware, getSolicitudAbastecimientoById);
 router.put('/:id', authMiddleware, adminMiddleware, updateSolicitudAbastecimiento);
 router.delete('/:id', authMiddleware, adminMiddleware, deleteSolicitudAbastecimiento);

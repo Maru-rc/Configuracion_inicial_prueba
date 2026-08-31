@@ -1,3 +1,7 @@
+/**
+ * HTTP handlers for warehouse CRUD operations.
+ */
+
 import { Request, Response } from 'express';
 import { CreateAlmacenDto, UpdateAlmacenDto } from '../dto/create_almacen.dto';
 import AlmacenService from '../services/almacen.service';

@@ -1,3 +1,10 @@
+/**
+ * Password hashing and verification helpers.
+ *
+ * All user credentials are stored using bcrypt hashing so plain-text passwords
+ * are never persisted to the database.
+ */
+
 import bcrypt from 'bcrypt';
 
 export const hashPassword = async (password: string): Promise<string> => {

@@ -1,3 +1,10 @@
+/**
+ * Sequelize model for medicine replenishment requests.
+ *
+ * A supply request belongs to a clinic, a medicine, and a warehouse. It moves
+ * through states such as pending, approved, rejected, and delivered.
+ */
+
 import { Model, DataTypes } from 'sequelize';
 import sequelize from '../config/database';
 import Almacen from './almacen.models';

@@ -1,3 +1,10 @@
+/**
+ * HTTP handlers for medicine replenishment request operations.
+ *
+ * This controller manages creation, listing, validation, approval, rejection,
+ * delivery, and soft-deletion workflows for supply requests.
+ */
+
 import { Request, Response } from 'express';
 import { CreateSolicitudAbastecimientoDto, UpdateSolicitudAbastecimientoDto } from '../dto/create_solicitud_abastecimiento.dto';
 import SolicitudAbastecimientoService from '../services/solicitud_abastecimiento.service';
@@ -32,17 +39,17 @@ export const createSolicitudAbastecimiento = async (req: Request, res: Response)
             return res.status(400).json({ error: 'La cantidad solicitada debe ser mayor a 0' });
         }
 
-        // Validar que la clínica existe
+        // Validate that the clinic exists.
         const clinica = await clinicRepository.findById(Number(dto.clinicaId));
         if (!clinica) {
-            return res.status(404).json({ error: 'Clínica no encontrada' });
+            return res.status(404).json({ error: 'Clinic not found' });
         }
 
         const solicitud = await SolicitudAbastecimientoService.create(dto);
 
         return res.status(201).json(mapSolicitudResponse(solicitud));
     } catch (error: any) {
-        return res.status(500).json({ error: 'Error interno', details: error?.message || error });
+        return res.status(500).json({ error: 'Internal server error', details: error?.message || error });
     }
 };
 
@@ -52,7 +59,7 @@ export const getAllSolicitudesAbastecimiento = async (req: Request, res: Respons
 
         return res.status(200).json(solicitudes.map(mapSolicitudResponse));
     } catch (error: any) {
-        return res.status(500).json({ error: 'Error interno', details: error?.message || error });
+        return res.status(500).json({ error: 'Internal server error', details: error?.message || error });
     }
 };
 
@@ -61,17 +68,17 @@ export const getSolicitudAbastecimientoById = async (req: Request, res: Response
         const id = Number(req.params.id);
 
         if (!Number.isInteger(id)) {
-            return res.status(400).json({ error: 'ID inválido' });
+            return res.status(400).json({ error: 'Invalid ID' });
         }
 
         const solicitud = await SolicitudAbastecimientoService.findById(id);
         if (!solicitud) {
-            return res.status(404).json({ error: 'Solicitud no encontrada' });
+            return res.status(404).json({ error: 'Supply request not found' });
         }
 
         return res.status(200).json(mapSolicitudResponse(solicitud));
     } catch (error: any) {
-        return res.status(500).json({ error: 'Error interno', details: error?.message || error });
+        return res.status(500).json({ error: 'Internal server error', details: error?.message || error });
     }
 };
 
@@ -80,13 +87,13 @@ export const getSolicitudesByClinica = async (req: Request, res: Response): Prom
         const clinicaId = Number(req.params.clinicaId);
 
         if (!Number.isInteger(clinicaId) || clinicaId <= 0) {
-            return res.status(400).json({ error: 'ID de clínica inválido' });
+            return res.status(400).json({ error: 'Invalid clinic ID' });
         }
 
-        // Validar que la clínica existe
+        // Validate that the clinic exists.
         const clinica = await clinicRepository.findById(clinicaId);
         if (!clinica) {
-            return res.status(404).json({ error: 'Clínica no encontrada' });
+            return res.status(404).json({ error: 'Clinic not found' });
         }
 
         const solicitudes = await SolicitudAbastecimientoService.findByClinicaId(clinicaId);
@@ -97,7 +104,7 @@ export const getSolicitudesByClinica = async (req: Request, res: Response): Prom
             solicitudes: solicitudes.map(mapSolicitudResponse),
         });
     } catch (error: any) {
-        return res.status(500).json({ error: 'Error interno', details: error?.message || error });
+        return res.status(500).json({ error: 'Internal server error', details: error?.message || error });
     }
 };
 
@@ -107,17 +114,17 @@ export const getSolicitudesByClinicaAndEstado = async (req: Request, res: Respon
         const estado = req.query.estado as string;
 
         if (!Number.isInteger(clinicaId) || clinicaId <= 0) {
-            return res.status(400).json({ error: 'ID de clínica inválido' });
+            return res.status(400).json({ error: 'Invalid clinic ID' });
         }
 
         if (!estado || !['pendiente', 'aprobada', 'rechazada', 'entregada'].includes(estado)) {
-            return res.status(400).json({ error: 'Estado inválido. Debe ser: pendiente, aprobada, rechazada o entregada' });
+            return res.status(400).json({ error: 'Invalid state. It must be: pendiente, aprobada, rechazada, or entregada' });
         }
 
-        // Validar que la clínica existe
+        // Validate that the clinic exists.
         const clinica = await clinicRepository.findById(clinicaId);
         if (!clinica) {
-            return res.status(404).json({ error: 'Clínica no encontrada' });
+            return res.status(404).json({ error: 'Clinic not found' });
         }
 
         const solicitudes = await SolicitudAbastecimientoService.findByClinicaIdAndEstado(clinicaId, estado);
@@ -129,7 +136,7 @@ export const getSolicitudesByClinicaAndEstado = async (req: Request, res: Respon
             solicitudes: solicitudes.map(mapSolicitudResponse),
         });
     } catch (error: any) {
-        return res.status(500).json({ error: 'Error interno', details: error?.message || error });
+        return res.status(500).json({ error: 'Internal server error', details: error?.message || error });
     }
 };
 

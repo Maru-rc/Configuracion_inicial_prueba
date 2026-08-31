@@ -1,3 +1,10 @@
+/**
+ * Sequelize model representing medicine catalog entries.
+ *
+ * This entity stores the base information for each medication before it is used
+ * in inventory and replenishment workflows.
+ */
+
 import { Model, DataTypes } from 'sequelize';
 import sequelize from '../config/database';
 

@@ -1,3 +1,10 @@
+/**
+ * Sequelize model for quantity tracking of medications across warehouses.
+ *
+ * Each record links one medicine to one warehouse and stores the available stock
+ * along with the minimum threshold for replenishment alerts.
+ */
+
 import { Model, DataTypes } from 'sequelize';
 import sequelize from '../config/database';
 import Almacen from './almacen.models';

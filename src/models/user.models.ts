@@ -1,3 +1,10 @@
+/**
+ * Sequelize model for application users.
+ *
+ * It stores identity, credentials, and role information used by JWT-based
+ * authentication and role-based authorization.
+ */
+
 import { Model, DataTypes } from 'sequelize';
 import sequelize from '../config/database';
 

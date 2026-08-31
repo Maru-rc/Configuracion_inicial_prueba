@@ -1,3 +1,7 @@
+/**
+ * Business logic for medicine catalog management.
+ */
+
 import { CreateMedicamentoDto, UpdateMedicamentoDto } from '../dto/create_medicamento.dto';
 import medicamentoRepository from '../repositories/medicamento.repository';
 import { MedicamentoModel, MedicamentoCreationAttributes } from '../models/medicamento.models';

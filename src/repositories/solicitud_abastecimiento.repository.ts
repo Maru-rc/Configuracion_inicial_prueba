@@ -1,8 +1,15 @@
+/**
+ * Repository for medicine replenishment request persistence operations.
+ */
+
 import SolicitudAbastecimiento, { SolicitudAbastecimientoModel, SolicitudAbastecimientoCreationAttributes, SolicitudAbastecimientoAttributes } from '../models/solicitud_abastecimiento.models';
 import Clinic from '../models/clinic.models';
 import Medicamento from '../models/medicamento.models';
 import Almacen from '../models/almacen.models';
 
+/**
+ * Encapsulates the access layer for supply request records and associated entities.
+ */
 class SolicitudAbastecimientoRepository {
     async create(data: SolicitudAbastecimientoCreationAttributes): Promise<SolicitudAbastecimientoModel> {
         return await SolicitudAbastecimiento.create(data as SolicitudAbastecimientoAttributes);

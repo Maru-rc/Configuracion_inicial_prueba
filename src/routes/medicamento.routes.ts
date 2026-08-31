@@ -18,20 +18,20 @@ const router = Router();
  *           example: "Paracetamol"
  *         descripcion:
  *           type: string
- *           example: "Analgésico y antipirético"
+ *           example: "Analgesic and antipyretic"
  *         presentacion:
  *           type: string
- *           example: "Tabletas 500mg"
+ *           example: "500 mg tablets"
  *         categoria:
  *           type: string
- *           example: "Analgesico"
+ *           example: "Analgesic"
  *         estaUsando:
  *           type: boolean
  *           example: true
  *
  * /api/medicamentos:
  *   post:
- *     summary: Crea un medicamento
+ *     summary: Create a medicine
  *     tags: [Medicamentos]
  *     security:
  *       - bearerAuth: []
@@ -43,24 +43,24 @@ const router = Router();
  *             $ref: '#/components/schemas/MedicamentoInput'
  *     responses:
  *       201:
- *         description: Medicamento creado correctamente
+ *         description: Medicine created successfully
  *       401:
- *         description: No autenticado
+ *         description: Not authenticated
  *       403:
- *         description: Solo administradores
+ *         description: Admin access required
  *
  *   get:
- *     summary: Lista medicamentos activos
+ *     summary: List active medicines
  *     tags: [Medicamentos]
  *     security:
  *       - bearerAuth: []
  *     responses:
  *       200:
- *         description: Lista de medicamentos activos
+ *         description: List of active medicines
  *
  * /api/medicamentos/{id}:
  *   get:
- *     summary: Obtiene un medicamento por ID
+ *     summary: Get a medicine by ID
  *     tags: [Medicamentos]
  *     security:
  *       - bearerAuth: []
@@ -71,12 +71,12 @@ const router = Router();
  *         schema:
  *           type: integer
  *   put:
- *     summary: Actualiza un medicamento
+ *     summary: Update a medicine
  *     tags: [Medicamentos]
  *     security:
  *       - bearerAuth: []
  *   delete:
- *     summary: Desactiva un medicamento
+ *     summary: Deactivate a medicine
  *     tags: [Medicamentos]
  *     security:
  *       - bearerAuth: []

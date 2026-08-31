@@ -1,3 +1,7 @@
+/**
+ * HTTP handlers for medicine stock management and inventory operations.
+ */
+
 import { Request, Response } from 'express';
 import { CreateInventarioMedicamentoDto, UpdateInventarioMedicamentoDto } from '../dto/create_inventario_medicamento.dto';
 import InventarioMedicamentoService from '../services/inventario_medicamento.service';

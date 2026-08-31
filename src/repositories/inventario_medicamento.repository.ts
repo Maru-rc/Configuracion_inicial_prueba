@@ -1,5 +1,12 @@
+/**
+ * Repository for medicine inventory persistence operations.
+ */
+
 import InventarioMedicamento, { InventarioMedicamentoModel, InventarioMedicamentoCreationAttributes, InventarioMedicamentoAttributes } from '../models/inventario_medicamento.models';
 
+/**
+ * Encapsulates stock-related database queries and updates.
+ */
 class InventarioMedicamentoRepository {
     async create(data: InventarioMedicamentoCreationAttributes): Promise<InventarioMedicamentoModel> {
         return await InventarioMedicamento.create(data as InventarioMedicamentoAttributes);

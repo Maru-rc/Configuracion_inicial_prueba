@@ -1,3 +1,10 @@
+/**
+ * Sequelize model representing healthcare clinics.
+ *
+ * Clinics are the main demand source for medicine replenishment requests and
+ * are tracked with a soft-delete flag (`estaUsando`).
+ */
+
 import { Model, DataTypes } from 'sequelize';
 import sequelize from '../config/database';
 

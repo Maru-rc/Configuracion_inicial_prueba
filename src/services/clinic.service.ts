@@ -1,3 +1,7 @@
+/**
+ * Business logic related to clinic management.
+ */
+
 import { CreateClinicDto } from '../dto/create_clinic.dto';
 import clinicRepository from '../repositories/clinic.repository';
 import { ClinicModel, ClinicCreationAttributes } from '../models/clinic.models';

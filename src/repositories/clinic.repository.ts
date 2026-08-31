@@ -1,5 +1,12 @@
+/**
+ * Repository for clinic persistence operations.
+ */
+
 import Clinic, { ClinicModel, ClinicCreationAttributes, ClinicAttributes } from '../models/clinic.models';
 
+/**
+ * Encapsulates database access for clinic records.
+ */
 class ClinicRepository {
     async create(data: ClinicCreationAttributes): Promise<ClinicModel> {
         return await Clinic.create(data as ClinicAttributes);

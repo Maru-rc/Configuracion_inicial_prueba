@@ -1,3 +1,10 @@
+/**
+ * Sequelize model representing warehouses or storage locations.
+ *
+ * Warehouses hold medicine inventory batches and are validated by capacity and
+ * active/inactive status.
+ */
+
 import { Model, DataTypes } from 'sequelize';
 import sequelize from '../config/database';
 

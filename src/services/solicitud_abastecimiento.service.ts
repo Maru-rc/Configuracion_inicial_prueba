@@ -1,3 +1,10 @@
+/**
+ * Business logic for medicine replenishment requests.
+ *
+ * This service coordinates request lifecycle transitions and updates the
+ * corresponding inventory when a request is approved.
+ */
+
 import { CreateSolicitudAbastecimientoDto, UpdateSolicitudAbastecimientoDto } from '../dto/create_solicitud_abastecimiento.dto';
 import solicitudAbastecimientoRepository from '../repositories/solicitud_abastecimiento.repository';
 import inventarioMedicamentoRepository from '../repositories/inventario_medicamento.repository';

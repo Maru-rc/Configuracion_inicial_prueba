@@ -1,3 +1,7 @@
+/**
+ * Business logic for medicine inventory tracking.
+ */
+
 import { CreateInventarioMedicamentoDto, UpdateInventarioMedicamentoDto } from '../dto/create_inventario_medicamento.dto';
 import inventarioMedicamentoRepository from '../repositories/inventario_medicamento.repository';
 import { InventarioMedicamentoModel, InventarioMedicamentoCreationAttributes } from '../models/inventario_medicamento.models';

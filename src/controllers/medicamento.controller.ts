@@ -1,3 +1,7 @@
+/**
+ * HTTP handlers for medicine catalog CRUD operations.
+ */
+
 import { Request, Response } from 'express';
 import { CreateMedicamentoDto, UpdateMedicamentoDto } from '../dto/create_medicamento.dto';
 import MedicamentoService from '../services/medicamento.service';

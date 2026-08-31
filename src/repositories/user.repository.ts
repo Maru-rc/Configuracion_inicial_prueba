@@ -3,12 +3,10 @@
 import User, { UserModel, UserCreationAttributes, UserAttributes } from "../models/user.models";
 
 /**
- * Repositorio de Usuarios
- * -----------------------
- * Implementa el patrón Repository para encapsular todas las operaciones
- * de persistencia relacionadas con la entidad User.
+ * Repository for user persistence operations.
  *
- * Esta clase es la única responsable de interactuar con Sequelize.
+ * This layer isolates Sequelize queries and keeps the service layer free from
+ * direct database access logic.
  */
 
 class UserRepository {

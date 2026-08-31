@@ -17,7 +17,7 @@ const router = Router();
  *       properties:
  *         nombre:
  *           type: string
- *           example: "Almacén Central"
+ *           example: "Central Warehouse"
  *         direccion:
  *           type: string
  *           example: "Cra 15 # 20-40"
@@ -30,7 +30,7 @@ const router = Router();
  *
  * /api/almacenes:
  *   post:
- *     summary: Crea un nuevo almacén
+ *     summary: Create a new warehouse
  *     tags: [Almacenes]
  *     security:
  *       - bearerAuth: []
@@ -42,31 +42,31 @@ const router = Router();
  *             $ref: '#/components/schemas/AlmacenInput'
  *     responses:
  *       201:
- *         description: Almacén creado correctamente
+ *         description: Warehouse created successfully
  *       400:
- *         description: Datos inválidos
+ *         description: Invalid data
  *       401:
- *         description: No autenticado
+ *         description: Not authenticated
  *       403:
- *         description: Solo administradores
+ *         description: Admin access required
  *       500:
- *         description: Error interno del servidor
+ *         description: Internal server error
  *   get:
- *     summary: Lista los almacenes activos
+ *     summary: List active warehouses
  *     tags: [Almacenes]
  *     security:
  *       - bearerAuth: []
  *     responses:
  *       200:
- *         description: Lista de almacenes
+ *         description: Warehouses list
  *       401:
- *         description: No autenticado
+ *         description: Not authenticated
  *       403:
- *         description: Solo administradores
+ *         description: Admin access required
  *
  * /api/almacenes/{id}:
  *   get:
- *     summary: Obtiene un almacén por ID
+ *     summary: Get a warehouse by ID
  *     tags: [Almacenes]
  *     security:
  *       - bearerAuth: []
@@ -78,15 +78,15 @@ const router = Router();
  *           type: integer
  *     responses:
  *       200:
- *         description: Almacén encontrado
+ *         description: Warehouse found
  *       401:
- *         description: No autenticado
+ *         description: Not authenticated
  *       403:
- *         description: Solo administradores
+ *         description: Admin access required
  *       404:
- *         description: Almacén no encontrado
+ *         description: Warehouse not found
  *   put:
- *     summary: Actualiza un almacén
+ *     summary: Update a warehouse
  *     tags: [Almacenes]
  *     security:
  *       - bearerAuth: []
@@ -104,15 +104,15 @@ const router = Router();
  *             $ref: '#/components/schemas/AlmacenInput'
  *     responses:
  *       200:
- *         description: Almacén actualizado
+ *         description: Warehouse updated
  *       401:
- *         description: No autenticado
+ *         description: Not authenticated
  *       403:
- *         description: Solo administradores
+ *         description: Admin access required
  *       404:
- *         description: Almacén no encontrado
+ *         description: Warehouse not found
  *   delete:
- *     summary: Desactiva un almacén sin eliminarlo de la base de datos
+ *     summary: Deactivate a warehouse without removing it from the database
  *     tags: [Almacenes]
  *     security:
  *       - bearerAuth: []
@@ -124,13 +124,13 @@ const router = Router();
  *           type: integer
  *     responses:
  *       200:
- *         description: Almacén desactivado correctamente
+ *         description: Warehouse deactivated successfully
  *       401:
- *         description: No autenticado
+ *         description: Not authenticated
  *       403:
- *         description: Solo administradores
+ *         description: Admin access required
  *       404:
- *         description: Almacén no encontrado
+ *         description: Warehouse not found
  */
 router.get('/', authMiddleware, adminMiddleware, getAllAlmacenes);
 router.get('/:id', authMiddleware, adminMiddleware, getAlmacenById);

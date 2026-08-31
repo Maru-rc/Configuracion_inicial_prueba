@@ -1,5 +1,12 @@
+/**
+ * Repository for warehouse persistence operations.
+ */
+
 import Almacen, { AlmacenModel, AlmacenCreationAttributes, AlmacenAttributes } from '../models/almacen.models';
 
+/**
+ * Encapsulates warehouse-related database operations.
+ */
 class AlmacenRepository {
     async create(data: AlmacenCreationAttributes): Promise<AlmacenModel> {
         return await Almacen.create(data as AlmacenAttributes);

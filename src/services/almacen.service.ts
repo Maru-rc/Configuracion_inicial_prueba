@@ -1,3 +1,7 @@
+/**
+ * Business logic related to warehouse operations.
+ */
+
 import { CreateAlmacenDto, UpdateAlmacenDto } from '../dto/create_almacen.dto';
 import almacenRepository from '../repositories/almacen.repository';
 import { AlmacenModel, AlmacenCreationAttributes } from '../models/almacen.models';

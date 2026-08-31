@@ -1,4 +1,11 @@
 /**
+ * Shared OpenAPI definitions for authentication-related payloads.
+ *
+ * The main endpoint descriptions are maintained in the route files as inline
+ * Swagger annotations. This file only centralizes reusable schema definitions.
+ */
+
+/**
  * @openapi
  * components:
  *   schemas:
@@ -21,7 +28,7 @@
  *       properties:
  *         token:
  *           type: string
- *           description: JWT para autenticación Bearer
+ *           description: JWT used for Bearer authentication
  *           example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
  *     ErrorResponse:
  *       type: object
@@ -32,7 +39,7 @@
  *           type: object
  *   responses:
  *     BadRequest:
- *       description: Petición inválida (400)
+ *       description: Invalid request (400)
  *       content:
  *         application/json:
  *           schema:
@@ -42,7 +49,7 @@
  *               value:
  *                 message: "Missing required fields: email, password"
  *     Unauthorized:
- *       description: Token ausente o inválido (401)
+ *       description: Missing or invalid token (401)
  *       content:
  *         application/json:
  *           schema:
@@ -55,7 +62,7 @@
  *               value:
  *                 message: "Invalid token"
  *     Forbidden:
- *       description: Acceso denegado (403)
+ *       description: Access denied (403)
  *       content:
  *         application/json:
  *           schema:
@@ -65,7 +72,7 @@
  *               value:
  *                 message: "Token revoked"
  *     TokenExpired:
- *       description: Token expirado (401)
+ *       description: Expired token (401)
  *       content:
  *         application/json:
  *           schema:
@@ -75,15 +82,14 @@
  *               value:
  *                 message: "Token expired"
  *     InternalError:
- *       description: Error interno del servidor (500)
+ *       description: Internal server error (500)
  *       content:
  *         application/json:
  *           schema:
  *             $ref: '#/components/schemas/ErrorResponse'
- *
  */
 
 /**
  * Swagger file intentionally left without endpoints.
- * The only active Swagger endpoint is defined in `src/routes/user.routes.ts`.
+ * The active Swagger routes are defined in `src/routes/*.ts`.
  */

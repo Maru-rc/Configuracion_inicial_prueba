@@ -23,10 +23,10 @@ const router = Router();
  *           example: "900123456-7"
  *         name:
  *           type: string
- *           example: "Clínica San José"
+ *           example: "Clinic San José"
  *         responsiblePerson:
  *           type: string
- *           example: "Dra. Ana Gómez"
+ *           example: "Dr. Ana Gómez"
  *         city:
  *           type: string
  *           example: "Bogotá"
@@ -39,7 +39,7 @@ const router = Router();
  *
  * /api/clinicas:
  *   post:
- *     summary: Crea una nueva clínica
+ *     summary: Create a new clinic
  *     tags: [Clinicas]
  *     security:
  *       - bearerAuth: []
@@ -51,31 +51,31 @@ const router = Router();
  *             $ref: '#/components/schemas/ClinicInput'
  *     responses:
  *       201:
- *         description: Clínica creada correctamente
+ *         description: Clinic created successfully
  *       400:
- *         description: Datos inválidos o NIT duplicado
+ *         description: Invalid data or duplicate NIT
  *       401:
- *         description: No autenticado
+ *         description: Not authenticated
  *       403:
- *         description: Solo administradores
+ *         description: Admin access required
  *       500:
- *         description: Error interno del servidor
+ *         description: Internal server error
  *   get:
- *     summary: Lista las clínicas activas
+ *     summary: List active clinics
  *     tags: [Clinicas]
  *     security:
  *       - bearerAuth: []
  *     responses:
  *       200:
- *         description: Lista de clínicas activas
+ *         description: Active clinics list
  *       401:
- *         description: No autenticado
+ *         description: Not authenticated
  *       403:
- *         description: Solo administradores
+ *         description: Admin access required
  *
  * /api/clinicas/{id}:
  *   get:
- *     summary: Obtiene una clínica por ID
+ *     summary: Get a clinic by ID
  *     tags: [Clinicas]
  *     security:
  *       - bearerAuth: []
@@ -87,15 +87,15 @@ const router = Router();
  *           type: integer
  *     responses:
  *       200:
- *         description: Clínica encontrada
+ *         description: Clinic found
  *       401:
- *         description: No autenticado
+ *         description: Not authenticated
  *       403:
- *         description: Solo administradores
+ *         description: Admin access required
  *       404:
- *         description: Clínica no encontrada
+ *         description: Clinic not found
  *   put:
- *     summary: Actualiza una clínica
+ *     summary: Update a clinic
  *     tags: [Clinicas]
  *     security:
  *       - bearerAuth: []
@@ -113,15 +113,15 @@ const router = Router();
  *             $ref: '#/components/schemas/ClinicInput'
  *     responses:
  *       200:
- *         description: Clínica actualizada
+ *         description: Clinic updated
  *       401:
- *         description: No autenticado
+ *         description: Not authenticated
  *       403:
- *         description: Solo administradores
+ *         description: Admin access required
  *       404:
- *         description: Clínica no encontrada
+ *         description: Clinic not found
  *   delete:
- *     summary: Desactiva una clínica sin borrarla físicamente
+ *     summary: Deactivate a clinic without deleting it permanently
  *     tags: [Clinicas]
  *     security:
  *       - bearerAuth: []
@@ -133,13 +133,13 @@ const router = Router();
  *           type: integer
  *     responses:
  *       200:
- *         description: Clínica desactivada correctamente
+ *         description: Clinic deactivated successfully
  *       401:
- *         description: No autenticado
+ *         description: Not authenticated
  *       403:
- *         description: Solo administradores
+ *         description: Admin access required
  *       404:
- *         description: Clínica no encontrada
+ *         description: Clinic not found
  */
 router.get('/', authMiddleware, adminMiddleware, getAllClinics);
 router.get('/:id', authMiddleware, adminMiddleware, getClinicById);

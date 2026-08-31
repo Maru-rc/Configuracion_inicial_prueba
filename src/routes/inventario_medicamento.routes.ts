@@ -33,7 +33,7 @@ const router = Router();
  *
  * /api/inventario:
  *   post:
- *     summary: Registra o actualiza inventario de medicamento por almacén
+ *     summary: Register or update medicine inventory by warehouse
  *     tags: [Inventario]
  *     security:
  *       - bearerAuth: []
@@ -44,24 +44,24 @@ const router = Router();
  *           schema:
  *             $ref: '#/components/schemas/InventarioMedicamentoInput'
  *   get:
- *     summary: Lista inventarios activos
+ *     summary: List active inventory records
  *     tags: [Inventario]
  *     security:
  *       - bearerAuth: []
  *
  * /api/inventario/{id}:
  *   get:
- *     summary: Obtiene una línea de inventario por ID
+ *     summary: Get an inventory record by ID
  *     tags: [Inventario]
  *     security:
  *       - bearerAuth: []
  *   put:
- *     summary: Actualiza una línea de inventario
+ *     summary: Update an inventory record
  *     tags: [Inventario]
  *     security:
  *       - bearerAuth: []
  *   delete:
- *     summary: Desactiva una línea de inventario
+ *     summary: Deactivate an inventory record
  *     tags: [Inventario]
  *     security:
  *       - bearerAuth: []

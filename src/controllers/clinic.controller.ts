@@ -1,3 +1,7 @@
+/**
+ * HTTP handlers for clinic CRUD operations.
+ */
+
 import { Request, Response } from 'express';
 import { CreateClinicDto } from '../dto/create_clinic.dto';
 import ClinicService from '../services/clinic.service';
