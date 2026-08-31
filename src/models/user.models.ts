@@ -49,9 +49,15 @@ const User = sequelize.define<UserModel>('User',
             allowNull: true,
         },
         rol: {
-            type: DataTypes.ENUM('admin', 'gestor'),
+            type: DataTypes.STRING(20),
             allowNull: false,
             defaultValue: 'gestor',
+            validate: {
+                isIn: {
+                    args: [['admin', 'gestor']],
+                    msg: 'El rol debe ser admin o gestor',
+                },
+            },
         },
     },
     {

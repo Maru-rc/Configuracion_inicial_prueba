@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { CreateUserDto } from "../dto/create_user.dto";
 import UserService from "../services/user.service";
+import { tokenGenerator } from "../auth/jwt.auth";
 
 export const createUser = async (req: Request, res: Response): Promise<Response> => {
     try {
@@ -31,8 +32,73 @@ export const createUser = async (req: Request, res: Response): Promise<Response>
         }
 
         const user = await UserService.create(dto);
-        return res.status(201).json(user);
+        const responseUser = {
+            id: user.getDataValue('id'),
+            name: user.getDataValue('name'),
+            email: user.getDataValue('email'),
+            rol: user.getDataValue('rol'),
+        };
+
+        return res.status(201).json(responseUser);
     } catch (err: any) {
         return res.status(500).json({ error: 'Error interno', details: err?.message || err });
     }
-}
+};
+
+export const loginUser = async (req: Request, res: Response): Promise<Response> => {
+    try {
+        const { email, password } = req.body;
+
+        if (!email || !password) {
+            return res.status(400).json({ error: 'Email y contraseña son obligatorios' });
+        }
+
+        const user = await UserService.login(email, password);
+
+        if (!user) {
+            return res.status(401).json({ error: 'Credenciales inválidas' });
+        }
+
+        const token = tokenGenerator({
+            sub: String(user.getDataValue('id')),
+            email: user.getDataValue('email'),
+            role: user.getDataValue('rol') || 'gestor'
+        });
+
+        return res.status(200).json({
+            message: 'Login exitoso',
+            token,
+            user: {
+                id: user.getDataValue('id'),
+                name: user.getDataValue('name'),
+                email: user.getDataValue('email'),
+                rol: user.getDataValue('rol'),
+            }
+        });
+    } catch (error: any) {
+        return res.status(500).json({ error: 'Error interno', details: error?.message || error });
+    }
+};
+
+export const getMe = async (req: Request, res: Response): Promise<Response> => {
+    try {
+        const user = (req as any).user;
+
+        if (!user) {
+            return res.status(401).json({ message: 'Usuario no autenticado' });
+        }
+
+        return res.status(200).json({
+            valid: true,
+            user: {
+                sub: user.sub,
+                email: user.email,
+                role: user.role,
+                iat: user.iat,
+                exp: user.exp,
+            }
+        });
+    } catch (error: any) {
+        return res.status(500).json({ error: 'Error interno', details: error?.message || error });
+    }
+};

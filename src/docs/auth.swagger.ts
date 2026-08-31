@@ -84,32 +84,6 @@
  */
 
 /**
- * @openapi
- * /auth/register:
- *   post:
- *     tags:
- *       - Auth
- *     summary: Crea un usuario y devuelve un JWT
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             $ref: '#/components/schemas/UserRegister'
- *     responses:
- *       201:
- *         description: Usuario creado correctamente. Devuelve token.
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/TokenResponse'
- *       400:
- *         $ref: '#/components/responses/BadRequest'
- *       500:
- *         $ref: '#/components/responses/InternalError'
- */
-
-/**
  * Swagger file intentionally left without endpoints.
  * The only active Swagger endpoint is defined in `src/routes/user.routes.ts`.
  */

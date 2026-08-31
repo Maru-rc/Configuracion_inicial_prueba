@@ -3,6 +3,8 @@ import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import { setupSwagger } from './config/swagger';
+import userRoutes from './routes/user.routes';
+import sequelize from './config/database';
 
 dotenv.config();
 
@@ -12,14 +14,29 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
-
 app.get('/', (req, res) => {
   res.send('API funcionando correctamente');
 });
 
-// Inicializar Swagger
+app.use('/api/users', userRoutes);
+
 setupSwagger(app);
 
-app.listen(PORT, () => {
-  console.log(`Servidor corriendo en el puerto ${PORT}`);
-});
+const startServer = async () => {
+  try {
+    await sequelize.authenticate();
+    console.log('Conexión a la base de datos establecida correctamente.');
+
+    await sequelize.sync({ alter: true });
+    console.log('Modelos sincronizados con la base de datos.');
+
+    app.listen(PORT, () => {
+      console.log(`Servidor corriendo en el puerto ${PORT}`);
+    });
+  } catch (error) {
+    console.error('No se pudo conectar a la base de datos:', error);
+    process.exit(1);
+  }
+};
+
+startServer();

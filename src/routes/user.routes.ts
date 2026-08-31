@@ -1,5 +1,6 @@
 import { Router } from 'express';
-import { createUser } from '../controllers/user.controller';
+import { createUser, getMe, loginUser } from '../controllers/user.controller';
+import { authMiddleware } from '../middlewares/auth.middleware';
 
 const router = Router();
 
@@ -32,6 +33,20 @@ const router = Router();
  *             - admin
  *             - gestor
  *           example: admin
+ *     LoginInput:
+ *       type: object
+ *       required:
+ *         - email
+ *         - password
+ *       properties:
+ *         email:
+ *           type: string
+ *           format: email
+ *           example: manuel@example.com
+ *         password:
+ *           type: string
+ *           format: password
+ *           example: MiClaveSegura123
  *
  * /api/users:
  *   post:
@@ -52,7 +67,37 @@ const router = Router();
  *         description: El email ya está registrado
  *       500:
  *         description: Error interno del servidor
+ *
+ * /api/users/login:
+ *   post:
+ *     summary: Inicia sesión y devuelve un JWT
+ *     tags: [Users]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/LoginInput'
+ *     responses:
+ *       200:
+ *         description: Login exitoso
+ *       401:
+ *         description: Credenciales inválidas
+ *
+ * /api/users/me:
+ *   get:
+ *     summary: Verifica el JWT del usuario autenticado
+ *     tags: [Users]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: JWT válido y usuario autenticado
+ *       401:
+ *         description: Token faltante o inválido
  */
 router.post('/', createUser);
+router.post('/login', loginUser);
+router.get('/me', authMiddleware, getMe);
 
 export default router;
