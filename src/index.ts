@@ -6,6 +6,9 @@ import { setupSwagger } from './config/swagger';
 import userRoutes from './routes/user.routes';
 import clinicRoutes from './routes/clinic.routes';
 import almacenRoutes from './routes/almacen.routes';
+import medicamentoRoutes from './routes/medicamento.routes';
+import inventarioMedicamentoRoutes from './routes/inventario_medicamento.routes';
+import solicitudAbastecimientoRoutes from './routes/solicitud_abastecimiento.routes';
 import sequelize from './config/database';
 
 dotenv.config();
@@ -23,6 +26,9 @@ app.get('/', (req, res) => {
 app.use('/api/users', userRoutes);
 app.use('/api/clinicas', clinicRoutes);
 app.use('/api/almacenes', almacenRoutes);
+app.use('/api/medicamentos', medicamentoRoutes);
+app.use('/api/inventario', inventarioMedicamentoRoutes);
+app.use('/api/solicitudes-abastecimiento', solicitudAbastecimientoRoutes);
 
 setupSwagger(app);
 
