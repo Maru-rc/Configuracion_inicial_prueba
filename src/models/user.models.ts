@@ -49,9 +49,9 @@ const User = sequelize.define<UserModel>('User',
             allowNull: true,
         },
         rol: {
-            type: DataTypes.STRING(50),
-            allowNull: true,
-            defaultValue: 'user',
+            type: DataTypes.ENUM('admin', 'gestor'),
+            allowNull: false,
+            defaultValue: 'gestor',
         },
     },
     {

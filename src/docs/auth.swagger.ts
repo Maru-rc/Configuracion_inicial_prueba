@@ -110,29 +110,6 @@
  */
 
 /**
- * @openapi
- * /protected:
- *   get:
- *     tags:
- *       - Auth
- *     summary: Ruta protegida que requiere Bearer token
- *     security:
- *       - bearerAuth: []
- *     responses:
- *       200:
- *         description: Acceso concedido
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 message:
- *                   type: string
- *                   example: "Acceso permitido"
- *       401:
- *         $ref: '#/components/responses/Unauthorized'
- *       403:
- *         $ref: '#/components/responses/Forbidden'
- *       500:
- *         $ref: '#/components/responses/InternalError'
+ * Swagger file intentionally left without endpoints.
+ * The only active Swagger endpoint is defined in `src/routes/user.routes.ts`.
  */

@@ -17,21 +17,8 @@ const options: swaggerJSDoc.Options = {
         description: 'Servidor Local'
       },
     ],
-    components: {
-      securitySchemes: {
-        bearerAuth: {
-          type: 'http',
-          scheme: 'bearer',
-          bearerFormat: 'JWT',
-        }
-      }
-    },
-    security: [{
-      bearerAuth: []
-    }]
   },
-  // Rutas donde Swagger buscará los comentarios JSDoc
-  apis: ['./src/routes/*.ts', './src/controllers/*.ts', './src/docs/*.ts'],
+  apis: ['./src/routes/*.ts', './src/docs/*.ts'],
 };
 
 const swaggerSpec = swaggerJSDoc(options);
