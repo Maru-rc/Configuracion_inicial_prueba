@@ -2,9 +2,11 @@ import { Model, DataTypes } from 'sequelize';
 import sequelize from '../config/database';
 import Almacen from './almacen.models';
 import Medicamento from './medicamento.models';
+import Clinic from './clinic.models';
 
 export interface SolicitudAbastecimientoAttributes {
     id?: number;
+    clinicaId: number;
     medicamentoId: number;
     almacenId: number;
     cantidadSolicitada: number;
@@ -23,6 +25,14 @@ const SolicitudAbastecimiento = sequelize.define<SolicitudAbastecimientoModel>('
             type: DataTypes.INTEGER,
             autoIncrement: true,
             primaryKey: true,
+        },
+        clinicaId: {
+            type: DataTypes.INTEGER,
+            allowNull: false,
+            references: {
+                model: Clinic,
+                key: 'id',
+            },
         },
         medicamentoId: {
             type: DataTypes.INTEGER,
@@ -67,6 +77,9 @@ const SolicitudAbastecimiento = sequelize.define<SolicitudAbastecimientoModel>('
         timestamps: true,
     }
 );
+
+Clinic.hasMany(SolicitudAbastecimiento, { foreignKey: 'clinicaId', as: 'solicitudesAbastecimiento' });
+SolicitudAbastecimiento.belongsTo(Clinic, { foreignKey: 'clinicaId', as: 'clinica' });
 
 Medicamento.hasMany(SolicitudAbastecimiento, { foreignKey: 'medicamentoId', as: 'solicitudesAbastecimiento' });
 SolicitudAbastecimiento.belongsTo(Medicamento, { foreignKey: 'medicamentoId', as: 'medicamento' });

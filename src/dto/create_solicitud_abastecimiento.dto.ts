@@ -1,4 +1,5 @@
 export interface CreateSolicitudAbastecimientoDto {
+    clinicaId: number;
     medicamentoId: number;
     almacenId: number;
     cantidadSolicitada: number;
@@ -8,6 +9,7 @@ export interface CreateSolicitudAbastecimientoDto {
 }
 
 export interface UpdateSolicitudAbastecimientoDto {
+    clinicaId?: number;
     medicamentoId?: number;
     almacenId?: number;
     cantidadSolicitada?: number;
