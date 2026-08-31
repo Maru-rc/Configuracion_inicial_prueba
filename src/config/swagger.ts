@@ -31,7 +31,7 @@ const options: swaggerJSDoc.Options = {
     }]
   },
   // Rutas donde Swagger buscará los comentarios JSDoc
-  apis: ['./src/routes/*.ts', './src/controllers/*.ts'], 
+  apis: ['./src/routes/*.ts', './src/controllers/*.ts', './src/docs/*.ts'],
 };
 
 const swaggerSpec = swaggerJSDoc(options);
