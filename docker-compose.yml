@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: db_prueba
+    restart: always
+    # Interpolamos las variables del .env a las que Postgres necesita por defecto
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: .
+    container_name: api_prueba
+    restart: always
+    ports:
+      - "${PORT}:3000"
+    # Cargamos automáticamente todas las variables del archivo .env al contenedor de Node
+    env_file:
+      - .env
+    command: npm run dev
+    depends_on:
+      - db
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+
+volumes:
+  pgdata:

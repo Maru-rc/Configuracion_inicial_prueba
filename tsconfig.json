@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    // 1. Ubicación de archivos (¡Vital para Docker y tu package.json!)
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    // 2. Entorno y Módulos
+    "target": "ES2022",
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "types": ["node"],
+
+    // 3. Interoperabilidad (Crucial para importar Express, Cors, etc.)
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+
+    // 4. Mapas y Declaraciones (Opcional, pero bueno para debugging)
+    "sourceMap": true,
+
+    // 5. Tipado Estricto y Optimizaciones
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "isolatedModules": true,
+    "skipLibCheck": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "**/*.spec.ts"]
+}
